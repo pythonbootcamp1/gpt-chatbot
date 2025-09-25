@@ -41,7 +41,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'chat',
+    'accounts',
+    'conversations',
+    'api',
 ]
 
 MIDDLEWARE = [
@@ -133,6 +135,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
 
 # Login settings
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'chat_home'
-LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'conversations:chat_home'
+LOGOUT_REDIRECT_URL = 'accounts:login'

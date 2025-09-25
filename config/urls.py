@@ -19,5 +19,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('chat.urls')),
+    path('', include('conversations.urls')),
+    path('accounts/', include('accounts.urls')),
+    path('api/', include('api.urls')),
 ]

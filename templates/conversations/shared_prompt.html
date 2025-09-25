@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공유된 프롬프트 - ChatGPT Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #343541;
+            color: #ececf1;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+            margin-bottom: 30px;
+        }
+
+        .system-prompt {
+            background: #202123;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .system-prompt h3 {
+            color: #10a37f;
+            margin-bottom: 15px;
+        }
+
+        .system-prompt pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 0;
+            color: #ececf1;
+        }
+
+        .messages-section h3 {
+            color: #10a37f;
+            margin-bottom: 20px;
+        }
+
+        .message-row {
+            padding: 20px 0;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .message-row.user {
+            background-color: #343541;
+        }
+
+        .message-row.assistant {
+            background-color: #444654;
+        }
+
+        .message-content {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .message-avatar.user {
+            background-color: #5436DA;
+        }
+
+        .message-avatar.assistant {
+            background-color: #10a37f;
+        }
+
+        .message-text {
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .meta-info {
+            background: #202123;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .meta-info p {
+            margin: 5px 0;
+            color: #8e8ea0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .error {
+            background: #ef4444;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="bi bi-chat-dots"></i> 공유된 프롬프트</h1>
+            <p>ChatGPT Clone에서 공유된 대화입니다</p>
+        </div>
+
+        <div id="content" class="loading">
+            <div class="spinner-border text-light" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get share URL from current path
+        const pathParts = window.location.pathname.split('/');
+        const shareUrl = pathParts[pathParts.length - 1] || pathParts[pathParts.length - 2];
+
+        // Fetch shared prompt data
+        fetch(`/api/shared/${shareUrl}/`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('프롬프트를 찾을 수 없습니다');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const content = document.getElementById('content');
+
+                let html = `
+                    <div class="system-prompt">
+                        <h3><i class="bi bi-gear"></i> 시스템 프롬프트</h3>
+                        <pre>${escapeHtml(data.system_prompt)}</pre>
+                    </div>
+
+                    <div class="messages-section">
+                        <h3><i class="bi bi-chat-left-text"></i> 대화 내역</h3>
+                `;
+
+                data.messages.forEach(msg => {
+                    const avatarText = msg.role === 'user' ? 'U' : 'AI';
+                    const avatarClass = msg.role === 'user' ? 'user' : 'assistant';
+
+                    html += `
+                        <div class="message-row ${msg.role}">
+                            <div class="message-content">
+                                <div class="message-avatar ${avatarClass}">
+                                    ${avatarText}
+                                </div>
+                                <div class="message-text">
+                                    ${escapeHtml(msg.content).replace(/\n/g, '<br>')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    </div>
+                    <div class="meta-info">
+                        <p><i class="bi bi-eye"></i> 조회수: ${data.view_count}회</p>
+                        <p><i class="bi bi-calendar"></i> 생성일: ${new Date(data.created_at).toLocaleDateString('ko-KR')}</p>
+                    </div>
+                `;
+
+                content.className = '';
+                content.innerHTML = html;
+            })
+            .catch(error => {
+                const content = document.getElementById('content');
+                content.className = '';
+                content.innerHTML = `
+                    <div class="error">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            });
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>

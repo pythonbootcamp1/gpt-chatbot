@@ -171,3 +171,5 @@ OPENAI_API_KEY=your_api_key_here
 - [ ] 로그아웃 및 세션 관리
 - [ ] 반응형 디자인 확인
 - [ ] API 에러 처리
+
+# 반드시 모든 단계적 계발의 마무리 단계에는 sub agent step-by-step-developer를 통해 검증을 한 후 넘어가기

@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(python manage.py:*)",
+      "Bash(conda activate:*)",
+      "Bash(python -m pip:*)",
+      "Bash(pip install:*)"
     ],
     "deny": [],
     "ask": []

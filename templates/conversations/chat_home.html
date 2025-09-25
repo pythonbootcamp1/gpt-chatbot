@@ -82,6 +82,121 @@
         background-color: #343541;
     }
 
+    .chat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        border-bottom: 1px solid rgba(255,255,255,.1);
+        background-color: #343541;
+    }
+
+    .chat-title {
+        color: #ececf1;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .chat-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .prompt-btn {
+        padding: 6px 12px;
+        border: 1px solid rgba(255,255,255,.2);
+        background: transparent;
+        color: #ececf1;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .prompt-btn:hover {
+        background: rgba(255,255,255,.1);
+    }
+
+    .prompt-btn.active {
+        background: #10a37f;
+        border-color: #10a37f;
+    }
+
+    .prompt-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        z-index: 1000;
+    }
+
+    .prompt-modal-content {
+        background: #202123;
+        color: #ececf1;
+        width: 90%;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        border-radius: 8px;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .prompt-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .prompt-modal-close {
+        background: none;
+        border: none;
+        color: #ececf1;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .system-prompt-box {
+        background: #343541;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    .share-url-box {
+        background: #343541;
+        padding: 10px;
+        border-radius: 4px;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .share-url-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: #ececf1;
+        outline: none;
+    }
+
+    .copy-btn {
+        padding: 4px 8px;
+        background: #10a37f;
+        border: none;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
     .input-container {
         max-width: 800px;
         margin: 0 auto;
@@ -261,7 +376,7 @@
         <div class="user-info">
             <div class="d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-person-circle me-2"></i>{{ request.user.username }}</span>
-                <a href="{% url 'logout' %}" class="text-light">
+                <a href="{% url 'accounts:logout' %}" class="text-light">
                     <i class="bi bi-box-arrow-right"></i>
                 </a>
             </div>
@@ -270,6 +385,21 @@
 
     <!-- Chat Area -->
     <div class="chat-area">
+        <div class="chat-header">
+            <div class="chat-title">
+                {% if current_conversation %}{{ current_conversation.title }}{% else %}New Chat{% endif %}
+            </div>
+            <div class="chat-actions">
+                {% if current_conversation %}
+                <button class="prompt-btn" onclick="viewPrompt()">
+                    <i class="bi bi-eye me-1"></i>프롬프트 보기
+                </button>
+                <button class="prompt-btn" id="shareBtn" onclick="toggleShare()">
+                    <i class="bi bi-share me-1"></i>공유
+                </button>
+                {% endif %}
+            </div>
+        </div>
         <div class="messages-container" id="messagesContainer">
             {% for message in messages %}
             <div class="message-row {{ message.role }}">
@@ -299,6 +429,19 @@
                     <i class="bi bi-send"></i>
                 </button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prompt Modal -->
+<div id="promptModal" class="prompt-modal">
+    <div class="prompt-modal-content">
+        <div class="prompt-modal-header">
+            <h4>프롬프트 및 대화 내용</h4>
+            <button class="prompt-modal-close" onclick="closePromptModal()">×</button>
+        </div>
+        <div id="promptModalBody">
+            <!-- Content will be loaded here -->
         </div>
     </div>
 </div>
@@ -345,7 +488,7 @@
         const loadingId = addLoadingIndicator();
 
         try {
-            const response = await fetch('{% url "send_message" %}', {
+            const response = await fetch('{% url "api:send_message" %}', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -408,7 +551,7 @@
     // New chat
     async function newChat() {
         try {
-            const response = await fetch('{% url "new_conversation" %}', {
+            const response = await fetch('{% url "conversations:new_conversation" %}', {
                 method: 'POST',
                 headers: {
                     'X-CSRFToken': getCookie('csrftoken')
@@ -417,7 +560,7 @@
 
             if (response.ok) {
                 currentConversationId = null;
-                window.location.href = '{% url "chat_home" %}';
+                window.location.href = '{% url "conversations:chat_home" %}';
             }
         } catch (error) {
             console.error('Error creating new chat:', error);
@@ -426,7 +569,7 @@
 
     // Load conversation
     function loadConversation(conversationId) {
-        window.location.href = `{% url "chat_home" %}?conversation=${conversationId}`;
+        window.location.href = `{% url "conversations:chat_home" %}?conversation=${conversationId}`;
     }
 
     // Get CSRF token
@@ -518,5 +661,135 @@
         // Add to top of list
         conversationsList.insertBefore(newItem, conversationsList.firstChild);
     }
+
+    // View prompt
+    async function viewPrompt() {
+        if (!currentConversationId) return;
+
+        try {
+            const response = await fetch(`/api/conversation/${currentConversationId}/prompt/`, {
+                method: 'GET',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                showPromptModal(data);
+            }
+        } catch (error) {
+            console.error('Error fetching prompt:', error);
+        }
+    }
+
+    // Show prompt modal
+    function showPromptModal(data) {
+        const modal = document.getElementById('promptModal');
+        const modalBody = document.getElementById('promptModalBody');
+
+        let content = `
+            <div class="system-prompt-box">
+                <h5>시스템 프롬프트</h5>
+                <pre style="white-space: pre-wrap; color: #ececf1;">${escapeHtml(data.system_prompt)}</pre>
+            </div>
+            <h5>대화 내역</h5>
+        `;
+
+        data.messages.forEach(msg => {
+            content += `
+                <div class="message-row ${msg.role}">
+                    <div class="message-content">
+                        <div class="message-avatar ${msg.role === 'assistant' ? 'assistant' : ''}">
+                            ${msg.role === 'user' ? 'U' : 'AI'}
+                        </div>
+                        <div class="message-text">${escapeHtml(msg.content).replace(/\n/g, '<br>')}</div>
+                    </div>
+                </div>
+            `;
+        });
+
+        if (data.is_shared && data.share_token) {
+            const shareUrl = `${window.location.origin}/shared/${data.share_token}`;
+            content += `
+                <div style="margin-top: 20px;">
+                    <h5>공유 URL</h5>
+                    <div class="share-url-box">
+                        <input type="text" class="share-url-input" value="${shareUrl}" readonly id="shareUrlInput">
+                        <button class="copy-btn" onclick="copyShareUrl()">복사</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        modalBody.innerHTML = content;
+        modal.style.display = 'block';
+    }
+
+    // Close prompt modal
+    function closePromptModal() {
+        const modal = document.getElementById('promptModal');
+        modal.style.display = 'none';
+    }
+
+    // Toggle share
+    let isShared = false;
+    async function toggleShare() {
+        if (!currentConversationId) return;
+
+        const shareBtn = document.getElementById('shareBtn');
+        const endpoint = isShared ? 'unshare' : 'share';
+
+        try {
+            const response = await fetch(`/api/conversation/${currentConversationId}/${endpoint}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                isShared = !isShared;
+
+                if (isShared) {
+                    shareBtn.classList.add('active');
+                    shareBtn.innerHTML = '<i class="bi bi-share-fill me-1"></i>공유됨';
+
+                    // Show share URL
+                    if (data.share_url) {
+                        alert(`공유 URL이 생성되었습니다:\n${data.share_url}`);
+                    }
+                } else {
+                    shareBtn.classList.remove('active');
+                    shareBtn.innerHTML = '<i class="bi bi-share me-1"></i>공유';
+                    alert('공유가 해제되었습니다.');
+                }
+            }
+        } catch (error) {
+            console.error('Error toggling share:', error);
+        }
+    }
+
+    // Copy share URL
+    function copyShareUrl() {
+        const input = document.getElementById('shareUrlInput');
+        input.select();
+        document.execCommand('copy');
+        alert('URL이 복사되었습니다!');
+    }
+
+    // Check if conversation is shared on load
+    {% if current_conversation and current_conversation.is_shared %}
+    isShared = true;
+    document.addEventListener('DOMContentLoaded', function() {
+        const shareBtn = document.getElementById('shareBtn');
+        if (shareBtn) {
+            shareBtn.classList.add('active');
+            shareBtn.innerHTML = '<i class="bi bi-share-fill me-1"></i>공유됨';
+        }
+    });
+    {% endif %}
 </script>
 {% endblock %}
