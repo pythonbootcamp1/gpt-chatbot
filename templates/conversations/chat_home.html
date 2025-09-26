@@ -299,20 +299,193 @@
         overflow-y: auto;
     }
 
-    pre {
-        background: #1e1e1e;
+    /* Markdown 스타일 */
+    .markdown-content {
         color: #ececf1;
-        padding: 12px;
-        border-radius: 6px;
-        overflow-x: auto;
+        line-height: 1.7;
     }
 
-    code {
-        background: #1e1e1e;
-        color: #ececf1;
-        padding: 2px 4px;
-        border-radius: 3px;
+    .markdown-content h1,
+    .markdown-content h2,
+    .markdown-content h3,
+    .markdown-content h4,
+    .markdown-content h5,
+    .markdown-content h6 {
+        color: #10a37f;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-weight: 600;
     }
+
+    .markdown-content h1 { font-size: 2em; border-bottom: 2px solid #10a37f; padding-bottom: 10px; }
+    .markdown-content h2 { font-size: 1.5em; }
+    .markdown-content h3 { font-size: 1.3em; }
+    .markdown-content h4 { font-size: 1.1em; }
+
+    .markdown-content p {
+        margin-bottom: 10px;
+    }
+
+    .markdown-content ul,
+    .markdown-content ol {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+
+    .markdown-content li {
+        margin-bottom: 5px;
+    }
+
+    .markdown-content blockquote {
+        border-left: 4px solid #10a37f;
+        padding-left: 15px;
+        color: #b8b8b8;
+        margin: 15px 0;
+        font-style: italic;
+        background: rgba(16, 163, 127, 0.1);
+        padding: 10px 15px;
+        border-radius: 0 6px 6px 0;
+    }
+
+    .markdown-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+    }
+
+    .markdown-content th,
+    .markdown-content td {
+        border: 1px solid #444654;
+        padding: 8px 12px;
+    }
+
+    .markdown-content th {
+        background: #2a2a3a;
+        color: #10a37f;
+        font-weight: 600;
+    }
+
+    .markdown-content tr:hover {
+        background: rgba(16, 163, 127, 0.05);
+    }
+
+    .markdown-content a {
+        color: #10a37f;
+        text-decoration: none;
+    }
+
+    .markdown-content a:hover {
+        text-decoration: underline;
+        color: #1dc691;
+    }
+
+    .markdown-content strong {
+        color: #f0f0f0;
+        font-weight: 600;
+    }
+
+    .markdown-content em {
+        color: #d0d0d0;
+        font-style: italic;
+    }
+
+    .markdown-content hr {
+        border: none;
+        border-top: 2px solid #444654;
+        margin: 20px 0;
+    }
+
+    /* 코드 블록 스타일 */
+    .markdown-content pre {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 16px;
+        overflow-x: auto;
+        margin: 15px 0;
+        position: relative;
+    }
+
+    .markdown-content pre:hover {
+        border-color: #10a37f;
+        box-shadow: 0 0 10px rgba(16, 163, 127, 0.2);
+    }
+
+    .markdown-content code {
+        font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+        font-size: 0.9em;
+    }
+
+    .markdown-content :not(pre) > code {
+        background: #1a1a2e;
+        color: #10a37f;
+        padding: 2px 6px;
+        border-radius: 4px;
+        border: 1px solid #30363d;
+        font-size: 0.85em;
+    }
+
+    /* 코드 블록 언어 라벨 */
+    .code-block-wrapper {
+        position: relative;
+        margin: 15px 0;
+    }
+
+    .code-language-label {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        background: #10a37f;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        z-index: 1;
+    }
+
+    /* 코드 복사 버튼 */
+    .copy-code-btn {
+        position: absolute;
+        top: 5px;
+        right: 80px;
+        background: #444654;
+        color: #ececf1;
+        border: 1px solid #565869;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        z-index: 1;
+    }
+
+    .copy-code-btn:hover {
+        background: #10a37f;
+        border-color: #10a37f;
+    }
+
+    .copy-code-btn.copied {
+        background: #059862;
+        border-color: #059862;
+    }
+
+    /* Syntax highlighting 개선 */
+    .hljs {
+        background: #0d1117 !important;
+        color: #c9d1d9 !important;
+    }
+
+    .hljs-keyword { color: #ff7b72 !important; }
+    .hljs-string { color: #a5d6ff !important; }
+    .hljs-number { color: #79c0ff !important; }
+    .hljs-function { color: #d2a8ff !important; }
+    .hljs-comment { color: #8b949e !important; font-style: italic; }
+    .hljs-class { color: #f0883e !important; }
+    .hljs-variable { color: #ffa657 !important; }
+    .hljs-operator { color: #ff7b72 !important; }
+    .hljs-punctuation { color: #c9d1d9 !important; }
 
     .typing-indicator {
         display: inline-flex;
@@ -347,6 +520,211 @@
         30% {
             opacity: 1;
             transform: translateY(-10px);
+        }
+    }
+
+    /* 스트리밍 텍스트 애니메이션 효과 */
+    .streaming-text {
+        position: relative;
+    }
+
+    .streaming-char {
+        display: inline-block;
+        animation: charAppear 0.4s ease-out;
+        animation-fill-mode: both;
+    }
+
+    @keyframes charAppear {
+        0% {
+            opacity: 0;
+            transform: scale(0) translateY(20px) rotateY(90deg);
+            filter: blur(4px);
+            color: #10a37f;
+        }
+        50% {
+            opacity: 0.7;
+            transform: scale(1.2) translateY(-5px) rotateY(45deg);
+            filter: blur(1px);
+            color: #1dc691;
+            text-shadow: 0 0 15px #10a37f;
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) translateY(0) rotateY(0);
+            filter: blur(0);
+            color: #ececf1;
+            text-shadow: none;
+        }
+    }
+
+    /* 타이핑 커서 효과 */
+    .typing-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1.2em;
+        background: linear-gradient(180deg, #10a37f, #1dc691);
+        margin-left: 2px;
+        animation: cursorBlink 0.5s infinite alternate, cursorGlow 1s infinite;
+        box-shadow: 0 0 10px #10a37f;
+    }
+
+    @keyframes cursorBlink {
+        0% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+
+    @keyframes cursorGlow {
+        0%, 100% { box-shadow: 0 0 10px #10a37f; }
+        50% { box-shadow: 0 0 20px #1dc691, 0 0 30px #10a37f; }
+    }
+
+    /* 새로운 단어 하이라이트 효과 */
+    .word-highlight {
+        display: inline-block;
+        animation: wordPulse 0.6s ease-out;
+        position: relative;
+    }
+
+    @keyframes wordPulse {
+        0% {
+            background: linear-gradient(135deg, transparent, rgba(16, 163, 127, 0.3));
+            transform: scale(0.8);
+            border-radius: 4px;
+        }
+        50% {
+            background: linear-gradient(135deg, rgba(16, 163, 127, 0.5), rgba(29, 198, 145, 0.3));
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(16, 163, 127, 0.5);
+        }
+        100% {
+            background: transparent;
+            transform: scale(1);
+            box-shadow: none;
+        }
+    }
+
+    /* 스트리밍 중인 메시지 컨테이너 */
+    .message-streaming {
+        position: relative;
+        overflow: visible;
+    }
+
+    .message-streaming::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        background: linear-gradient(45deg,
+            transparent,
+            rgba(16, 163, 127, 0.1),
+            transparent,
+            rgba(29, 198, 145, 0.1));
+        animation: streamingGlow 2s linear infinite;
+        border-radius: 8px;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    @keyframes streamingGlow {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    /* 글자별 웨이브 효과 */
+    .wave-text {
+        display: inline-block;
+    }
+
+    .wave-char {
+        display: inline-block;
+        animation: waveMotion 0.8s ease-in-out;
+        animation-fill-mode: both;
+    }
+
+    @keyframes waveMotion {
+        0% {
+            transform: translateY(0) scale(1);
+        }
+        20% {
+            transform: translateY(-10px) scale(1.1);
+            color: #10a37f;
+        }
+        40% {
+            transform: translateY(5px) scale(0.95);
+        }
+        60% {
+            transform: translateY(-3px) scale(1.02);
+        }
+        80% {
+            transform: translateY(1px) scale(0.99);
+        }
+        100% {
+            transform: translateY(0) scale(1);
+            color: #ececf1;
+        }
+    }
+
+    /* 글자 페이드인 효과 */
+    .char-fade {
+        opacity: 0;
+        animation: charFadeIn 0.3s ease-out forwards;
+    }
+
+    @keyframes charFadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* 네온 글로우 효과 */
+    .neon-glow {
+        animation: neonPulse 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonPulse {
+        from {
+            text-shadow:
+                0 0 5px #10a37f,
+                0 0 10px #10a37f,
+                0 0 15px #10a37f,
+                0 0 20px #10a37f;
+        }
+        to {
+            text-shadow:
+                0 0 10px #1dc691,
+                0 0 20px #1dc691,
+                0 0 30px #1dc691,
+                0 0 40px #1dc691;
+        }
+    }
+
+    /* 마지막 글자 강조 효과 */
+    .last-char {
+        color: #10a37f;
+        font-weight: bold;
+        animation: lastCharPop 0.5s ease-out;
+    }
+
+    @keyframes lastCharPop {
+        0% {
+            transform: scale(2) rotate(360deg);
+            color: #1dc691;
+            opacity: 0;
+        }
+        50% {
+            transform: scale(1.5) rotate(180deg);
+            opacity: 0.7;
+        }
+        100% {
+            transform: scale(1) rotate(0deg);
+            color: #10a37f;
+            opacity: 1;
         }
     }
 </style>
@@ -411,7 +789,7 @@
                             AI
                         {% endif %}
                     </div>
-                    <div class="message-text">{{ message.content|linebreaks }}</div>
+                    <div class="message-text markdown-content">{{ message.content|linebreaks }}</div>
                 </div>
             </div>
             {% endfor %}
@@ -449,6 +827,20 @@
 
 {% block extra_js %}
 <script>
+    // Initialize marked and highlight.js on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Parse existing messages as markdown
+        document.querySelectorAll('.message-row.assistant .message-text').forEach(element => {
+            const content = element.textContent;
+            element.innerHTML = marked.parse(content);
+            element.classList.add('markdown-content');
+
+            // Apply syntax highlighting
+            element.querySelectorAll('pre code').forEach(block => {
+                hljs.highlightElement(block);
+            });
+        });
+    });
     let currentConversationId = {% if current_conversation %}{{ current_conversation.id }}{% else %}null{% endif %};
     let isLoading = false;
 
@@ -466,7 +858,7 @@
         }
     }
 
-    // Send message
+    // Send message with streaming
     async function sendMessage() {
         const input = document.getElementById('messageInput');
         const message = input.value.trim();
@@ -484,6 +876,298 @@
         // Auto-resize textarea
         input.style.height = 'auto';
 
+        // Use streaming API
+        await sendMessageStream(message);
+    }
+
+    // Send message with streaming
+    async function sendMessageStream(message) {
+        let assistantMessageElement = null;
+        let wasNewConversation = currentConversationId === null;
+        let charIndex = 0;
+        let cursorElement = null;
+
+        try {
+            const response = await fetch('/api/send-message-stream/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    message: message,
+                    conversation_id: currentConversationId
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+            let fullResponse = '';
+
+            // Create assistant message element with streaming effects
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageRow = document.createElement('div');
+            messageRow.className = 'message-row assistant message-streaming';
+            messageRow.innerHTML = `
+                <div class="message-content">
+                    <div class="message-avatar assistant">AI</div>
+                    <div class="message-text streaming-text"><span class="typing-cursor"></span></div>
+                </div>
+            `;
+            messagesContainer.appendChild(messageRow);
+            assistantMessageElement = messageRow.querySelector('.message-text');
+            cursorElement = assistantMessageElement.querySelector('.typing-cursor');
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) {
+                    // Remove cursor and streaming effects when done
+                    if (cursorElement) cursorElement.remove();
+                    messageRow.classList.remove('message-streaming');
+                    break;
+                }
+
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop() || '';
+
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        const jsonStr = line.slice(6);
+                        if (jsonStr) {
+                            try {
+                                const data = JSON.parse(jsonStr);
+
+                                if (data.type === 'start') {
+                                    currentConversationId = data.conversation_id;
+                                    // Update conversation list if new conversation
+                                    if (wasNewConversation && !document.querySelector(`[onclick*="loadConversation(${data.conversation_id})"]`)) {
+                                        updateSidebarWithNewConversation(data.conversation_id, data.conversation_title);
+                                    }
+                                } else if (data.type === 'content') {
+                                    // Remove cursor temporarily
+                                    if (cursorElement) cursorElement.remove();
+
+                                    // Add new content with animation
+                                    const newContent = data.content;
+                                    fullResponse += newContent;
+
+                                    // Parse markdown and apply animation
+                                    const animatedHTML = parseMarkdownWithAnimation(fullResponse, charIndex);
+                                    assistantMessageElement.innerHTML = animatedHTML;
+                                    assistantMessageElement.classList.add('markdown-content');
+
+                                    // Update char index
+                                    charIndex = fullResponse.length;
+
+                                    // Re-add cursor at the end
+                                    cursorElement = document.createElement('span');
+                                    cursorElement.className = 'typing-cursor';
+                                    assistantMessageElement.appendChild(cursorElement);
+
+                                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                                } else if (data.type === 'done') {
+                                    // Final cleanup
+                                    if (cursorElement) cursorElement.remove();
+                                    messageRow.classList.remove('message-streaming');
+                                }
+                            } catch (e) {
+                                console.error('Error parsing JSON:', e);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error during streaming:', error);
+            if (!assistantMessageElement) {
+                addMessageToUI('assistant', 'Error: Failed to get response from server');
+            } else {
+                assistantMessageElement.innerHTML = 'Error: Failed to get response from server';
+            }
+        } finally {
+            isLoading = false;
+            const sendButton = document.getElementById('sendButton');
+            const input = document.getElementById('messageInput');
+            sendButton.disabled = input.value.trim() === '';
+        }
+    }
+
+    // Setup marked options for markdown parsing
+    marked.setOptions({
+        breaks: true,
+        gfm: true,
+        highlight: function(code, lang) {
+            if (lang && hljs.getLanguage(lang)) {
+                try {
+                    return hljs.highlight(code, { language: lang }).value;
+                } catch (e) {}
+            }
+            return hljs.highlightAuto(code).value;
+        }
+    });
+
+    // Parse markdown and add animation
+    function parseMarkdownWithAnimation(text, previousLength) {
+        // First parse markdown
+        const parsedHtml = marked.parse(text);
+
+        // Create a temporary container to manipulate the HTML
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = parsedHtml;
+
+        // Add markdown-content class
+        tempDiv.classList.add('markdown-content');
+
+        // Add copy buttons to code blocks
+        tempDiv.querySelectorAll('pre code').forEach((block, index) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'code-block-wrapper';
+
+            const pre = block.parentElement;
+            pre.parentElement.insertBefore(wrapper, pre);
+            wrapper.appendChild(pre);
+
+            // Add copy button
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'copy-code-btn';
+            copyBtn.textContent = '복사';
+            copyBtn.onclick = function() {
+                navigator.clipboard.writeText(block.textContent).then(() => {
+                    copyBtn.textContent = '복사됨!';
+                    copyBtn.classList.add('copied');
+                    setTimeout(() => {
+                        copyBtn.textContent = '복사';
+                        copyBtn.classList.remove('copied');
+                    }, 2000);
+                });
+            };
+            wrapper.appendChild(copyBtn);
+
+            // Add language label if detected
+            const lang = block.className.match(/language-(\w+)/);
+            if (lang && lang[1]) {
+                const label = document.createElement('span');
+                label.className = 'code-language-label';
+                label.textContent = lang[1];
+                wrapper.appendChild(label);
+            }
+
+            // Apply syntax highlighting
+            hljs.highlightElement(block);
+        });
+
+        // Apply animation to new content
+        if (previousLength < text.length) {
+            const newText = text.substring(previousLength);
+            const words = newText.split(/\s+/);
+
+            // Add streaming animation class to new content
+            const allTextNodes = getTextNodes(tempDiv);
+            allTextNodes.forEach(node => {
+                if (node.textContent.includes(newText)) {
+                    const span = document.createElement('span');
+                    span.className = 'streaming-char';
+                    span.style.animationDelay = '0ms';
+                    const parent = node.parentNode;
+                    parent.insertBefore(span, node);
+                    span.appendChild(node);
+                }
+            });
+        }
+
+        return tempDiv.innerHTML;
+    }
+
+    // Get all text nodes in an element
+    function getTextNodes(element) {
+        const textNodes = [];
+        const walk = document.createTreeWalker(
+            element,
+            NodeFilter.SHOW_TEXT,
+            null,
+            false
+        );
+        let node;
+        while (node = walk.nextNode()) {
+            if (node.textContent.trim()) {
+                textNodes.push(node);
+            }
+        }
+        return textNodes;
+    }
+
+    // Create animated text with special effects
+    function createAnimatedText(text, previousLength) {
+        let html = '';
+        const lines = text.split('\n');
+        let currentPos = 0;
+
+        for (let lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+            const line = lines[lineIndex];
+            const words = line.split(' ');
+
+            for (let wordIndex = 0; wordIndex < words.length; wordIndex++) {
+                const word = words[wordIndex];
+
+                if (word.trim()) {
+                    // Check if this word is new (after previousLength)
+                    const wordStart = currentPos;
+                    const wordEnd = currentPos + word.length;
+                    const isNewWord = wordEnd > previousLength;
+
+                    if (isNewWord) {
+                        // Apply word highlight for new words
+                        html += '<span class="word-highlight">';
+                    }
+
+                    // Process each character
+                    for (let i = 0; i < word.length; i++) {
+                        const char = word[i];
+                        const charPos = currentPos + i;
+                        const isNewChar = charPos >= previousLength;
+
+                        if (isNewChar) {
+                            // New characters get special animation
+                            const delay = (charPos - previousLength) * 30;
+                            html += `<span class="streaming-char" style="animation-delay: ${delay}ms">${escapeHtml(char)}</span>`;
+                        } else {
+                            // Old characters are just displayed
+                            html += escapeHtml(char);
+                        }
+                    }
+
+                    if (isNewWord) {
+                        html += '</span>';
+                    }
+
+                    currentPos += word.length;
+                }
+
+                // Add space between words
+                if (wordIndex < words.length - 1) {
+                    html += ' ';
+                    currentPos += 1;
+                }
+            }
+
+            // Add line break
+            if (lineIndex < lines.length - 1) {
+                html += '<br>';
+                currentPos += 1;
+            }
+        }
+
+        return html;
+    }
+
+    // Send message (non-streaming version - kept for fallback)
+    async function sendMessageNonStreaming(message) {
         // Add loading indicator
         const loadingId = addLoadingIndicator();
 
@@ -522,6 +1206,8 @@
             alert('Error sending message: ' + error);
         } finally {
             isLoading = false;
+            const sendButton = document.getElementById('sendButton');
+            const input = document.getElementById('messageInput');
             sendButton.disabled = input.value.trim() === '';
         }
     }
@@ -535,14 +1221,26 @@
         const avatarText = role === 'user' ? '{{ request.user.username|first|upper }}' : 'AI';
         const avatarClass = role === 'assistant' ? 'assistant' : '';
 
+        // Parse markdown for assistant messages
+        const displayContent = role === 'assistant' ?
+            `<div class="markdown-content">${marked.parse(content)}</div>` :
+            `<div class="message-text">${escapeHtml(content).replace(/\n/g, '<br>')}</div>`;
+
         messageRow.innerHTML = `
             <div class="message-content">
                 <div class="message-avatar ${avatarClass}">
                     ${avatarText}
                 </div>
-                <div class="message-text">${escapeHtml(content).replace(/\n/g, '<br>')}</div>
+                ${displayContent}
             </div>
         `;
+
+        // Apply syntax highlighting to code blocks
+        if (role === 'assistant') {
+            messageRow.querySelectorAll('pre code').forEach(block => {
+                hljs.highlightElement(block);
+            });
+        }
 
         messagesContainer.appendChild(messageRow);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
